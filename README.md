@@ -2,6 +2,8 @@
 
 > Fan-made проект, не связан с Ubisoft. The Crew Motorfest — торговая марка Ubisoft.
 
+**Live:** https://motsny.github.io/motorfest-parts/
+
 Планировщик легендарных сетов по категориям: 17 категорий × 7 сетов.
 
 ## Запуск
@@ -41,6 +43,20 @@ python build_html.py
 ```
 
 `make_icons.py` рисует PNG-иконки в `icons/`, `build_html.py` вшивает их в итоговый HTML.
+
+## GitHub Pages
+
+Сайт: https://motsny.github.io/motorfest-parts/
+
+Хостится из ветки `main`, корень репозитория. После изменений в HTML или пересборки:
+
+```bash
+git add .
+git commit -m "update"
+git push
+```
+
+GitHub Pages пересоберёт сайт автоматически, обычно за 20–60 секунд.
 
 ## Заметки
 
