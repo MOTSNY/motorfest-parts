@@ -4,13 +4,13 @@
 
 **Live:** https://motsny.github.io/motorfest-parts/
 
-Планировщик легендарных сетов по категориям: 17 категорий × 7 сетов.
+Планировщик легендарных сетов по категориям: 16 категорий × 7 сетов.
 
 ## Запуск
 
 Открой `motorfest-parts.html` двойным кликом. Файл самодостаточный: все иконки вшиты, интернет не нужен.
 
-- Сверху выбери категорию (или кликни строку в «Обзоре категорий»).
+- Кликни строку в «Обзоре категорий» — она откроется внизу.
 - Обзор показывает по каждой категории, сколько деталей каждого сета уже есть.
 - Колонка «Собрано» — сколько сетов полностью собрано (все 7 деталей). Для мото/лодок/самолётов максимум 6: Takedown Expert им недоступен.
 - В детальной сетке клик по ячейке отмечает сет у детали, повторный клик убирает.
@@ -21,7 +21,7 @@
 
 ## Категории
 
-Street Tier 1, Street Tier 2, Drift, Cup Car, Racing, Dragster, Hypercar, Alpha GP, Motocross, Rally Raid, Demolition, Rally, Monster, Powerboat, Plane, Helicopter, Jet.
+Street Tier, Drift, Cup Car, Racing, Dragster, Hypercar, Alpha GP, Motocross, Rally Raid, Demolition, Rally, Monster, Powerboat, Plane, Helicopter, Jet.
 
 ## Совместимость сетов
 

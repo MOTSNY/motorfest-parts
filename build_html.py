@@ -40,8 +40,7 @@ BOAT_PARTS = ["gearbox", "ecu", "motor", "exhaust", "propeller", "rudder", "thro
 PLANE_PARTS = ["gearbox", "ecu", "motor", "exhaust", "fuselage", "rudder", "throttles"]
 
 CATEGORIES = [
-    ("street1", "Street Tier 1", "Авто", "car", "type-car", CAR_PARTS),
-    ("street2", "Street Tier 2", "Авто", "car", "type-car", CAR_PARTS),
+    ("street", "Street Tier", "Авто", "car", "type-car", CAR_PARTS),
     ("drift", "Drift", "Авто", "car", "type-car", CAR_PARTS),
     ("cupcar", "Cup Car", "Авто", "car", "type-car", CAR_PARTS),
     ("racing", "Racing", "Авто", "car", "type-car", CAR_PARTS),
@@ -166,34 +165,6 @@ template = r"""<!doctype html>
   .hero-note { color: var(--muted); font-size: 12px; border: 1px solid var(--line); padding: 8px 14px; border-radius: 99px; }
   .hero-note b { color: var(--text); }
 
-  .toolbar {
-    position: sticky; top: 0; z-index: 30;
-    display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap;
-    margin: 0 -24px 16px; padding: 10px 24px;
-    background: rgba(7, 10, 15, .88);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-  .field { display: flex; flex-direction: column; gap: 6px; }
-  .field > span { font-size: 10px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
-  .select-wrap {
-    display: flex; align-items: center; gap: 8px; position: relative;
-    background: rgba(255,255,255,.04); border: 1px solid var(--line);
-    border-radius: 12px; padding: 0 34px 0 10px; min-width: 280px;
-  }
-  .select-wrap img { width: 24px; height: 24px; opacity: .8; flex: none; }
-  .select-wrap select {
-    appearance: none; border: 0; background: transparent; color: var(--text);
-    font: inherit; padding: 10px 0; outline: none; cursor: pointer; width: 100%;
-  }
-  .select-wrap select option, .select-wrap select optgroup { background: #0d131b; color: var(--text); }
-  .select-wrap .chev { position: absolute; right: 12px; color: var(--muted); pointer-events: none; font-size: 11px; }
-  .ghost {
-    background: rgba(255,255,255,.04); border: 1px solid var(--line); color: var(--text);
-    padding: 10px 16px; border-radius: 12px; cursor: pointer; font: inherit;
-  }
-  .ghost:hover { background: rgba(255,90,90,.12); border-color: rgba(255,90,90,.42); }
-
   .overview { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 16px; margin-bottom: 20px; }
   .overview summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; }
   .overview summary::-webkit-details-marker { display: none; }
@@ -207,10 +178,11 @@ template = r"""<!doctype html>
   .pill b { color: var(--text); font-variant-numeric: tabular-nums; }
 
   .table-wrap { overflow: auto; border-radius: 14px; }
-  .ov-table { border-collapse: separate; border-spacing: 4px; width: 100%; min-width: 760px; }
+  .ov-table { border-collapse: separate; border-spacing: 4px; width: 100%; min-width: 760px; table-layout: fixed; }
   .ov-table th, .ov-table td { padding: 0; }
+  .ov-table td { text-align: center; }
   .ov-table thead th { position: sticky; top: 0; z-index: 1; background: #0c121a; }
-  .ov-cat { width: 200px; text-align: left; padding: 6px 8px !important; position: sticky; left: 0; z-index: 2; background: #0d131b; }
+  .ov-cat { width: 210px; text-align: left; padding: 6px 8px !important; position: sticky; left: 0; z-index: 2; background: #0d131b; }
   .ov-cat img { width: 24px; height: 24px; float: left; margin-right: 9px; opacity: .75; }
   .ov-cat span { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-style: italic; }
   .ov-cat small { display: block; font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
@@ -235,10 +207,10 @@ template = r"""<!doctype html>
   .ov-badge.full { color: #07100f; background: var(--c); font-weight: 800; box-shadow: 0 0 14px var(--c-glow); }
   .ov-badge.na { color: rgba(139, 153, 172, .28); background: transparent; }
   .ov-note { color: var(--muted); font-size: 10px; padding: 8px 4px 0; }
-  .ov-total { text-align: center; width: 54px; }
+  .ov-total { text-align: center; width: 66px; }
   .ov-total-head { color: var(--muted); font-size: 10px; }
 
-  .board { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 16px; scroll-margin-top: 88px; }
+  .board { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 16px; scroll-margin-top: 20px; }
   .board-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 4px 12px; flex-wrap: wrap; }
   .board-title { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 17px; }
   .board-title img { width: 26px; height: 26px; opacity: .85; }
@@ -272,13 +244,13 @@ template = r"""<!doctype html>
   }
   .fill:hover { color: var(--text); border-color: var(--c); background: var(--c-soft); }
 
-  table#grid { border-collapse: separate; border-spacing: 6px; min-width: 890px; width: 100%; }
+  table#grid { border-collapse: separate; border-spacing: 6px; min-width: 890px; width: 100%; table-layout: fixed; }
   #grid thead th { position: sticky; top: 0; z-index: 2; background: #0c121a; }
   #grid th.corner {
-    position: sticky; left: 0; z-index: 3; width: 182px; text-align: left; padding: 8px 10px;
+    position: sticky; left: 0; z-index: 3; width: 190px; text-align: left; padding: 8px 10px;
     color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .14em;
   }
-  #grid th.set-head { padding: 9px 4px 10px; vertical-align: bottom; border-bottom: 2px solid var(--c); }
+  #grid th.set-head { padding: 9px 4px 10px; vertical-align: bottom; text-align: center; border-bottom: 2px solid var(--c); }
   #grid th.set-head img { width: 38px; height: 38px; display: block; margin: 0 auto 6px; }
   #grid th.set-head b { display: block; font-size: 11px; line-height: 1.15; }
   #grid th.set-head span { display: block; font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
@@ -286,7 +258,7 @@ template = r"""<!doctype html>
   #grid th.part-head img { width: 40px; height: 40px; float: left; margin-right: 10px; }
   #grid th.part-head b { display: block; font-size: 13px; }
   #grid th.part-head span { display: block; font-size: 10px; color: var(--muted); }
-  #grid td { padding: 0; }
+  #grid td { padding: 0; text-align: center; }
   .cell {
     width: 100%; height: 58px; border-radius: 12px; border: 1px solid rgba(255,255,255,.055);
     background: rgba(255,255,255,.018); display: grid; place-items: center; cursor: pointer;
@@ -318,9 +290,6 @@ template = r"""<!doctype html>
   @media (max-width: 840px) {
     .wrap { padding: 0 12px 30px; }
     h1 { font-size: 23px; }
-    .toolbar { margin: 0 -12px 12px; padding: 10px 12px; }
-    .field { flex: 1; }
-    .select-wrap { min-width: 0; width: 100%; }
     .summary { grid-template-columns: 1fr 1fr; }
     .set-card { padding: 10px; }
     .overview { padding: 12px; }
@@ -343,20 +312,8 @@ template = r"""<!doctype html>
         <p>The Crew Motorfest · сеты по категориям</p>
       </div>
     </div>
-    <div class="hero-note"><b id="catCount">17</b> категорий · <b>7</b> сетов</div>
+    <div class="hero-note"><b id="catCount">16</b> категорий · <b>7</b> сетов</div>
   </header>
-
-  <div class="toolbar">
-    <label class="field">
-      <span>Категория</span>
-      <div class="select-wrap">
-        <img id="catIcon" src="" alt="">
-        <select id="category"></select>
-        <span class="chev">▾</span>
-      </div>
-    </label>
-    <button class="ghost" id="reset" type="button">Сбросить</button>
-  </div>
 
   <section class="overview">
     <details open>
@@ -366,7 +323,7 @@ template = r"""<!doctype html>
           <p>Сколько деталей каждого сета уже есть. Клик по строке — открыть категорию.</p>
         </div>
         <div class="ov-right">
-          <span class="pill"><b id="catCount2">17</b> категорий</span>
+          <span class="pill"><b id="catCount2">16</b> категорий</span>
           <span class="chev">▾</span>
         </div>
       </summary>
@@ -380,7 +337,7 @@ template = r"""<!doctype html>
   <section class="board">
     <div class="board-head">
       <div>
-        <h2 class="board-title"><img id="boardTypeIcon" src="" alt=""><span id="boardTitle">Street Tier 1</span><em id="boardGroup">Авто</em></h2>
+        <h2 class="board-title"><img id="boardTypeIcon" src="" alt=""><span id="boardTitle">Street Tier</span><em id="boardGroup">Авто</em></h2>
         <p id="boardHint">Клик по ячейке — отметить сет у детали. Можно отметить несколько сетов. Повторный клик — убрать.</p>
       </div>
       <span class="pill" title="Сколько деталей имеют хотя бы один отмеченный сет">Деталей <b id="filled">0/7</b></span>
@@ -464,6 +421,29 @@ function readRaw() {
   return null;
 }
 
+function marksOf(value) {
+  const marks = {};
+  if (typeof value === "string") {
+    marks[value] = true;
+  } else if (Array.isArray(value)) {
+    value.forEach(set => { marks[set] = true; });
+  } else if (value && typeof value === "object") {
+    Object.keys(value).forEach(set => { if (value[set]) marks[set] = true; });
+  }
+  return marks;
+}
+
+function mergeSlots(...slotsList) {
+  const out = {};
+  slotsList.forEach(slots => {
+    Object.entries(slots || {}).forEach(([part, value]) => {
+      if (!out[part]) out[part] = {};
+      Object.keys(marksOf(value)).forEach(set => { out[part][set] = true; });
+    });
+  });
+  return out;
+}
+
 function load() {
   const base = { cat: CATEGORIES[0].id, cats: blankCats() };
   try {
@@ -471,9 +451,24 @@ function load() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.cats) {
-        if (CATEGORIES.some(c => c.id === parsed.cat)) base.cat = parsed.cat;
+        if (parsed.cat === "street1" || parsed.cat === "street2") {
+          base.cat = "street";
+        } else if (CATEGORIES.some(c => c.id === parsed.cat)) {
+          base.cat = parsed.cat;
+        }
+
+        const oldCats = parsed.cats;
+        if (!oldCats.street && (oldCats.street1 || oldCats.street2)) {
+          oldCats.street = {
+            slots: mergeSlots(
+              oldCats.street1 && oldCats.street1.slots,
+              oldCats.street2 && oldCats.street2.slots
+            )
+          };
+        }
+
         CATEGORIES.forEach(c => {
-          const g = parsed.cats[c.id];
+          const g = oldCats[c.id];
           if (g && typeof g === "object") {
             base.cats[c.id] = { slots: cleanSlots(c, g.slots) };
           }
@@ -486,7 +481,6 @@ function load() {
 }
 
 const state = load();
-const categorySelect = document.getElementById("category");
 const overview = document.getElementById("overview");
 const grid = document.getElementById("grid");
 const summary = document.getElementById("summary");
@@ -502,20 +496,6 @@ function save() {
   const raw = JSON.stringify(state);
   try { localStorage.setItem(KEY, raw); } catch (e) {}
   try { window.name = WN_PREFIX + raw; } catch (e) {}
-}
-
-function buildSelect() {
-  const groups = [];
-  const byGroup = {};
-  CATEGORIES.forEach(c => {
-    if (!byGroup[c.group]) { byGroup[c.group] = []; groups.push(c.group); }
-    byGroup[c.group].push(c);
-  });
-  categorySelect.innerHTML = groups.map(g => `
-    <optgroup label="${g}">
-      ${byGroup[g].map(c => `<option value="${c.id}">${c.name}</option>`).join("")}
-    </optgroup>`).join("");
-  categorySelect.value = state.cat;
 }
 
 function buildGrid() {
@@ -624,8 +604,6 @@ function setCategory(id, opts) {
   state.cat = id;
   if (opts.persist !== false) save();
 
-  categorySelect.value = id;
-  document.getElementById("catIcon").src = ICONS[cat.icon];
   document.getElementById("boardTypeIcon").src = ICONS[cat.icon];
   document.getElementById("boardTitle").textContent = cat.name;
   document.getElementById("boardGroup").textContent = cat.group;
@@ -639,8 +617,6 @@ function setCategory(id, opts) {
     document.querySelector(".board").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
-
-categorySelect.addEventListener("change", () => setCategory(categorySelect.value, { scroll: true }));
 
 overview.addEventListener("click", event => {
   const row = event.target.closest("tr[data-cat]");
@@ -689,21 +665,8 @@ summary.addEventListener("click", event => {
   renderOverview();
 });
 
-document.getElementById("reset").addEventListener("click", () => {
-  const cat = currentCat();
-  if (!Object.keys(currentSlots()).length) return;
-  if (confirm(`Сбросить раскладку для «${cat.name}»?`)) {
-    state.cats[state.cat].slots = {};
-    save();
-    syncCells();
-    renderSummary();
-    renderOverview();
-  }
-});
-
 document.getElementById("catCount").textContent = CATEGORIES.length;
 document.getElementById("catCount2").textContent = CATEGORIES.length;
-buildSelect();
 setCategory(state.cat, { persist: false });
 </script>
 </body>
