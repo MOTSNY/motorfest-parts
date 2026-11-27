@@ -119,30 +119,6 @@
   }
   .board-head p { margin: 4px 0 0 35px; color: var(--muted); font-size: 12px; }
 
-  .summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
-  .set-card {
-    display: flex; gap: 12px; align-items: center; padding: 12px;
-    background: var(--panel-2); border: 1px solid var(--line); border-radius: 16px;
-    transition: border-color .2s, box-shadow .2s, transform .2s;
-  }
-  .set-card:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.16); }
-  .set-card.full { border-color: var(--c); box-shadow: 0 0 26px var(--c-soft); }
-  .set-ico { width: 46px; height: 46px; border-radius: 13px; flex: none; }
-  .set-body { flex: 1; min-width: 0; }
-  .set-title { display: flex; align-items: baseline; gap: 7px; }
-  .set-title b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .set-title em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .set-card.full .set-title em { color: var(--c); }
-  .bar { height: 5px; background: rgba(255,255,255,.07); border-radius: 99px; margin: 8px 0 6px; overflow: hidden; }
-  .bar i { display: block; height: 100%; width: 0; background: var(--c); border-radius: 99px; transition: width .25s ease; }
-  .set-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .set-foot > span { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .fill {
-    flex: none; border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--muted);
-    font-size: 10px; padding: 3px 8px; border-radius: 8px; cursor: pointer; font-family: inherit;
-  }
-  .fill:hover { color: var(--text); border-color: var(--c); background: var(--c-soft); }
-
   table#grid { border-collapse: separate; border-spacing: 6px; min-width: 890px; width: 100%; table-layout: fixed; }
   #grid thead th { position: sticky; top: 0; z-index: 2; background: #0c121a; }
   #grid th.corner {
@@ -153,6 +129,14 @@
   #grid th.set-head img { width: 38px; height: 38px; display: block; margin: 0 auto 6px; }
   #grid th.set-head b { display: block; font-size: 11px; line-height: 1.15; }
   #grid th.set-head span { display: block; font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+  #grid .set-count { display: block; margin-top: 4px; font-style: normal; font-size: 11px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  #grid .set-count.full { color: var(--c); }
+  #grid .fill-col {
+    display: block; width: 100%; margin-top: 5px; padding: 3px 4px;
+    border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--muted);
+    font-size: 9px; border-radius: 7px; cursor: pointer; font-family: inherit; white-space: nowrap;
+  }
+  #grid .fill-col:hover { color: var(--text); border-color: var(--c); background: var(--c-soft); }
   #grid th.part-head { position: sticky; left: 0; z-index: 1; background: #0c121a; text-align: left; padding: 4px 10px; border-radius: 12px; }
   #grid th.part-head img { width: 40px; height: 40px; float: left; margin-right: 10px; }
   #grid th.part-head b { display: block; font-size: 13px; }
@@ -183,19 +167,13 @@
 
   .footer { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 11px; padding: 16px 4px 0; }
 
-  @media (max-width: 1000px) {
-    .summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
   @media (max-width: 840px) {
     .wrap { padding: 0 12px 30px; }
     h1 { font-size: 23px; }
-    .summary { grid-template-columns: 1fr 1fr; }
-    .set-card { padding: 10px; }
     .overview { padding: 12px; }
     .ov-title p { display: none; }
   }
   @media (max-width: 560px) {
-    .summary { grid-template-columns: 1fr; }
     .board { padding: 10px; }
     .board-head p { margin-left: 0; }
   }
@@ -241,7 +219,6 @@
       </div>
       <span class="pill" title="Сколько деталей имеют хотя бы один отмеченный сет">Деталей <b id="filled">0/7</b></span>
     </div>
-    <div class="summary" id="summary" aria-label="Прогресс по сетам"></div>
     <div class="table-wrap">
       <table id="grid" aria-label="Сеты по деталям"></table>
     </div>
@@ -403,7 +380,6 @@ function load() {
 const state = load();
 const overview = document.getElementById("overview");
 const grid = document.getElementById("grid");
-const summary = document.getElementById("summary");
 const filled = document.getElementById("filled");
 
 function currentCat() {
@@ -422,12 +398,18 @@ function buildGrid() {
   const cat = currentCat();
   const parts = cat.parts;
   const sets = availableSets(cat);
-  const head = sets.map(s => `
-    <th class="set-head" scope="col" style="--c:${s.color};--c-soft:${rgba(s.color, .16)}">
+  const slots = currentSlots();
+  const head = sets.map(s => {
+    const n = parts.filter(p => slots[p.id] && slots[p.id][s.id]).length;
+    return `
+    <th class="set-head" scope="col" style="--c:${s.color};--c-soft:${rgba(s.color, .16)}" title="${s.name} — ${s.effect}">
       <img src="${ICONS[s.icon]}" alt="">
       <b>${s.name}</b>
       <span>${s.sub}</span>
-    </th>`).join("");
+      <em class="set-count${n === 7 ? " full" : ""}" data-set="${s.id}">${n}/7</em>
+      <button class="fill-col" type="button" data-fill="${s.id}" title="Отметить ${s.name} у всех 7 деталей">весь сет</button>
+    </th>`;
+  }).join("");
 
   const rows = parts.map(p => `
     <tr>
@@ -462,26 +444,15 @@ function syncCells() {
   filled.textContent = currentCat().parts.filter(p => slots[p.id] && Object.keys(slots[p.id]).length).length + "/7";
 }
 
-function renderSummary() {
-  const cat = currentCat();
+function updateHeaderCounts() {
   const slots = currentSlots();
-  const parts = cat.parts;
-  summary.innerHTML = availableSets(cat).map(s => {
-    const n = parts.filter(p => slots[p.id] && slots[p.id][s.id]).length;
-    const full = n === 7;
-    return `
-      <article class="set-card${full ? " full" : ""}" style="--c:${s.color};--c-soft:${rgba(s.color, .16)}">
-        <img class="set-ico" src="${ICONS[s.icon]}" alt="">
-        <div class="set-body">
-          <div class="set-title"><b>${s.name}</b><em>${n}/7</em></div>
-          <div class="bar" aria-hidden="true"><i style="width:${(n / 7) * 100}%"></i></div>
-          <div class="set-foot">
-            <span>${s.effect}</span>
-            <button class="fill" type="button" data-fill="${s.id}" title="Отметить ${s.name} у всех 7 деталей">весь сет</button>
-          </div>
-        </div>
-      </article>`;
-  }).join("");
+  const parts = currentCat().parts;
+  document.querySelectorAll("#grid .set-count").forEach(el => {
+    const set = el.dataset.set;
+    const n = parts.filter(p => slots[p.id] && slots[p.id][set]).length;
+    el.textContent = n + "/7";
+    el.classList.toggle("full", n === 7);
+  });
 }
 
 function renderOverview() {
@@ -533,7 +504,6 @@ function setCategory(id, opts) {
 
   buildGrid();
   syncCells();
-  renderSummary();
   renderOverview();
 
   if (opts.scroll) {
@@ -555,6 +525,21 @@ overview.addEventListener("keydown", event => {
 });
 
 grid.addEventListener("click", event => {
+  const fill = event.target.closest(".fill-col");
+  if (fill) {
+    const slots = currentSlots();
+    const set = fill.dataset.fill;
+    currentCat().parts.forEach(p => {
+      if (!slots[p.id]) slots[p.id] = {};
+      slots[p.id][set] = true;
+    });
+    save();
+    syncCells();
+    updateHeaderCounts();
+    renderOverview();
+    return;
+  }
+
   const cell = event.target.closest(".cell");
   if (!cell) return;
   const slots = currentSlots();
@@ -569,22 +554,7 @@ grid.addEventListener("click", event => {
   if (!Object.keys(slots[part]).length) delete slots[part];
   save();
   syncCells();
-  renderSummary();
-  renderOverview();
-});
-
-summary.addEventListener("click", event => {
-  const fill = event.target.closest(".fill");
-  if (!fill) return;
-  const slots = currentSlots();
-  const set = fill.dataset.fill;
-  currentCat().parts.forEach(p => {
-    if (!slots[p.id]) slots[p.id] = {};
-    slots[p.id][set] = true;
-  });
-  save();
-  syncCells();
-  renderSummary();
+  updateHeaderCounts();
   renderOverview();
 });
 
